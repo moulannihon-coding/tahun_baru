@@ -1,0 +1,86 @@
+.year-heading,
+.time-value,
+.celebration-title,
+.total b,
+.gerbang b {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+}
+
+.year-heading {
+  color: #fff;
+  background: none;
+  -webkit-text-fill-color: #fff;
+  text-shadow:
+    0 0 8px #ffd36a,
+    0 0 22px #ff8a00,
+    0 0 44px #ff2e9a;
+}
+
+.time-value {
+  color: #fff;
+  text-shadow: 0 0 12px #22e8ff;
+}
+
+.time-label,
+.target-note,
+.eyebrow,
+.hint-text,
+.online,
+.player label,
+.total,
+.gerbang span,
+.sheet button {
+  font-family: "Orbitron", sans-serif;
+}
+
+.time-label,
+.target-note,
+.hint-text {
+  color: #fff;
+  text-shadow: 0 1px 6px #000;
+}
+
+.drift-y .lantern p {
+  font:
+    700 16px/1.2 "Dancing Script",
+    cursive;
+  color: #2b0800;
+}
+
+.drift-y .lantern small {
+  font:
+    700 12px "Dancing Script",
+    cursive;
+  opacity: 1;
+}
+
+.sheet :is(input, textarea),
+.wish-text {
+  font-family: "Dancing Script", cursive;
+  font-size: 18px;
+}
+
+.drift-y .lantern {
+  background: radial-gradient(circle at 50% 80%, #ffb13d, #c4210f 48%, #4a0626);
+  box-shadow: 0 0 20px 4px #ff5a1fcc;
+}
+
+.drift-y .lantern p,
+.drift-y .lantern small {
+  color: #fff;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 10px #ffd36a,
+    0 0 18px #ff2e9a;
+  animation: nyala 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes nyala {
+  to {
+    text-shadow:
+      0 0 6px #fff,
+      0 0 16px #ffd36a,
+      0 0 30px #ff2e9a;
+  }
+}

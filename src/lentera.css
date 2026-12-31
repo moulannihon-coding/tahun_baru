@@ -1,0 +1,157 @@
+.drift-x {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: kx ease-in-out infinite alternate;
+}
+.drift-y {
+  animation: ky ease-in-out infinite alternate;
+}
+@keyframes kx {
+  from {
+    transform: translateX(-45vw);
+  }
+  to {
+    transform: translateX(115vw);
+  }
+}
+@keyframes ky {
+  from {
+    transform: translateY(-12vh);
+  }
+  to {
+    transform: translateY(88vh);
+  }
+}
+/* kertas lentera berayun dan mengembang tertiup angin */
+.sky .drift-y .lantern {
+  position: relative;
+  isolation: isolate;
+  width: 108px;
+  min-height: 112px;
+  padding: 14px 9px;
+  transform-origin: 50% -30px;
+  animation: angin 4.6s ease-in-out infinite;
+  background: radial-gradient(
+    ellipse at 50% 85%,
+    #fff3b0,
+    #ff9d1f 30%,
+    #d4260f 62%,
+    #5c0724
+  );
+  border: 1px solid #ffd36a;
+  box-shadow:
+    0 0 16px 6px #ff8a1fdd,
+    0 0 42px 16px #ff5a1f77,
+    inset 0 -14px 24px #ffe27a;
+}
+.drift-x:nth-child(even) .lantern {
+  animation-delay: -2.1s;
+}
+@keyframes angin {
+  0% {
+    transform: rotate(-9deg) skewX(3deg) scale(1, 1);
+  }
+  22% {
+    transform: rotate(5deg) skewX(-5deg) scale(0.95, 1.04);
+  }
+  41% {
+    transform: rotate(-2deg) skewX(2deg) scale(1.03, 0.97);
+  }
+  68% {
+    transform: rotate(11deg) skewX(-6deg) scale(0.94, 1.03);
+  }
+  84% {
+    transform: rotate(3deg) skewX(1deg) scale(1.02, 0.98);
+  }
+  100% {
+    transform: rotate(-9deg) skewX(3deg) scale(1, 1);
+  }
+}
+/* api di dalam lentera berkedip */
+.sky .drift-y .lantern::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 22%;
+  right: 22%;
+  bottom: 4px;
+  height: 46%;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(
+    ellipse at 50% 75%,
+    #fff,
+    #ffe45c 40%,
+    #ff8a0000 72%
+  );
+  animation: api 0.7s ease-in-out infinite alternate;
+}
+@keyframes api {
+  from {
+    opacity: 0.65;
+    transform: scale(0.85, 0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15, 1.12) translateY(-3px);
+  }
+}
+/* rumbai tertinggal mengikuti angin */
+.sky .drift-y .lantern::after {
+  height: 24px;
+  bottom: -24px;
+  left: 40%;
+  width: 20%;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffd36a 0 2px,
+    transparent 2px 5px
+  );
+  transform-origin: top;
+  animation: rumbai 2.3s ease-in-out infinite alternate;
+}
+@keyframes rumbai {
+  from {
+    transform: rotate(22deg);
+  }
+  to {
+    transform: rotate(-22deg);
+  }
+}
+.sky .drift-y .lantern :is(p, small) {
+  color: #fff;
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  text-shadow:
+    0 0 3px #3a0010,
+    0 0 9px #ffe27a,
+    0 0 18px #ff2e9a;
+}
+.sky .drift-y .lantern p {
+  font-size: 16px;
+  line-height: 1.2;
+}
+.sky .drift-y .lantern small {
+  font-size: 12px;
+  opacity: 1;
+}
+/* latar */
+.app-root {
+  background: linear-gradient(
+    180deg,
+    #1b1464 0%,
+    #4527a0 45%,
+    #b0447c 78%,
+    #f08a5d 100%
+  );
+}
+.app-root::before {
+  animation: none;
+  opacity: 0.6;
+}
+.horizon-glow {
+  opacity: 0.5;
+}
+.stage {
+  text-shadow: 0 2px 8px #000a;
+}

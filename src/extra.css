@@ -1,0 +1,23 @@
+.app-root::before{content:"";position:fixed;inset:-20% -30% 30%;pointer-events:none;background:radial-gradient(ellipse at 25% 40%,#7b2cff55,transparent 55%),radial-gradient(ellipse at 75% 30%,#00e5c844,transparent 52%),radial-gradient(ellipse at 55% 65%,#ff2e9a33,transparent 50%);animation:aurora 14s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(8%,5%,0) scale(1.15)}}
+.sky{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.lantern{position:absolute;bottom:-190px;width:128px;min-height:128px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px 11px;text-align:center;color:#3b1204;border-radius:42% 42% 24% 24%/28% 28% 18% 18%;background:radial-gradient(circle at 50% 78%,#fffbe0,#ffc45e 45%,#f0603f);box-shadow:0 0 28px 6px #ff8a3d66;animation:rise linear forwards}
+.lantern::after{content:"";position:absolute;bottom:-9px;left:32%;width:36%;height:9px;background:#8a2a16;border-radius:0 0 8px 8px}
+.lantern p{font:600 11px/1.35 system-ui;overflow-wrap:anywhere}
+.lantern small{font-size:9px;opacity:.75}
+@keyframes rise{0%{transform:translate(0,0) rotate(-3deg);opacity:0}8%{opacity:.92}50%{transform:translate(22px,-60vh) rotate(3deg)}85%{opacity:.85}100%{transform:translate(-14px,-125vh) rotate(-2deg);opacity:0}}
+.player{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:11;display:flex;align-items:center;gap:8px;max-width:calc(100% - 84px);padding:5px 14px 5px 5px;border-radius:99px;background:#0d0a26e6;border:1px solid #b98cff66}
+.disc{flex:none;width:36px;height:36px;border-radius:50%;border:0;color:#fff;background:conic-gradient(#ff2e9a,#7b2cff,#00e5c8,#ff2e9a)}
+.player.on .disc{box-shadow:0 0 16px #ff2e9a}
+.player label{display:flex;flex-direction:column;min-width:0;cursor:pointer;font-size:11px}
+.player label span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.player label b{color:#8ff5e6}
+.online{position:fixed;top:calc(68px + env(safe-area-inset-top));left:14px;z-index:10;font-size:11px;color:#8ff5e6}
+.round{position:fixed;z-index:11;width:52px;height:52px;border-radius:50%;border:1px solid #ffc45e;background:#1a0f2e;font-size:25px}
+.wish-btn{right:18px;bottom:52px;box-shadow:0 0 18px #ff8a3d88}
+.sheet{position:fixed;z-index:12;left:12px;right:12px;bottom:126px;max-width:420px;margin:auto;display:grid;gap:8px;padding:14px;border-radius:20px;background:#110c2af7;border:1px solid #ffc45e88;box-shadow:0 0 40px #7b2cff55}
+.sheet :is(input,textarea){width:100%;padding:10px;border-radius:10px;border:1px solid #ffffff33;background:#070514;color:#fff;font:16px system-ui;resize:none;user-select:text}
+.sheet button{padding:12px;border:0;border-radius:10px;font-weight:700;color:#2a0b02;background:linear-gradient(90deg,#ffe08a,#ff8a3d)}
+.sheet button:disabled{opacity:.45}
+.controls .hint-text{padding:0 80px}
+@media (prefers-reduced-motion:reduce){.app-root::before{animation:none}}

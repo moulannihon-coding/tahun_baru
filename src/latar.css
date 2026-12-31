@@ -1,0 +1,7 @@
+.latar{position:fixed;inset:0;z-index:2;pointer-events:none}
+.app-root::after{display:none}
+.bintang{position:fixed;z-index:12;width:64px;height:64px;border:0;background:none;font-size:44px;filter:drop-shadow(0 0 10px #ffe08a);animation:muncul .4s ease-out}
+@keyframes muncul{from{opacity:0;transform:scale(.2)}}
+.total{position:fixed;z-index:20;left:50%;top:45%;transform:translate(-50%,-50%);width:230px;display:grid;gap:12px;padding:22px;text-align:center;border-radius:22px;background:#120a30f5;border:2px solid #ff2e9a;box-shadow:0 0 34px #ff2e9a88}
+.total b{font-size:46px;color:#ffe08a}
+.total button{padding:10px;border:0;border-radius:10px;font-weight:700;background:#22e8ff;color:#06142a}

@@ -1,0 +1,324 @@
+:root {
+  --bg-top: #030611;
+  --bg-mid: #081024;
+  --bg-bottom: #121734;
+  --gold: #f5d07a;
+  --gold-bright: #fff0bd;
+  --gold-soft: rgba(245, 208, 122, 0.34);
+  --surface: rgba(10, 16, 36, 0.84);
+  --text-main: #f8f5ec;
+  --text-muted: rgba(232, 228, 216, 0.74);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+.app-root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bottom) 100%);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.canvas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  cursor: crosshair;
+}
+
+.canvas-layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.horizon-glow {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28vh;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 100%,
+    rgba(245, 208, 122, 0.16),
+    rgba(110, 145, 255, 0.06) 45%,
+    transparent 76%
+  );
+}
+
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 240, 190, 0.65),
+    rgba(245, 192, 95, 0.2) 45%,
+    transparent 74%
+  );
+  transition: opacity 0.6s ease-out;
+}
+
+.flash-overlay.active {
+  opacity: 1;
+  transition: opacity 0.05s ease-in;
+}
+
+.sound-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-soft);
+  background: var(--surface);
+  color: var(--text-main);
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sound-btn:active {
+  transform: scale(0.92);
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px 132px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.countdown-panel {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.countdown-panel.dimmed {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.95);
+  pointer-events: none;
+  position: absolute;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.year-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(58px, 17vw, 104px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  margin-bottom: 22px;
+  background: linear-gradient(180deg, #fffbe8 0%, #f5d07a 54%, #b5832d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.timer-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.time-box {
+  min-width: 64px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--gold-soft);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+.time-value {
+  display: block;
+  font-size: clamp(24px, 6.8vw, 36px);
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-bright);
+}
+
+.time-label {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.time-sep {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  opacity: 0.85;
+  transform: translateY(-8px);
+}
+
+.target-note {
+  margin-top: 16px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.celebration-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 92vw;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+
+.celebration-panel.hidden {
+  opacity: 0;
+  transform: scale(0.84);
+  pointer-events: none;
+  position: absolute;
+}
+
+.burst-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.celebration-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 9.2vw, 66px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.06em;
+  background: linear-gradient(180deg, #ffffff 0%, #ffe69a 48%, #de9f32 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 18px;
+}
+
+.wish-card {
+  max-width: 440px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: rgba(10, 16, 36, 0.88);
+  border: 1px solid var(--gold-soft);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.wish-text {
+  font-size: clamp(14px, 3.8vw, 16px);
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.launch-btn {
+  pointer-events: auto;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: radial-gradient(circle at 35% 30%, #2d2544 0%, #11162c 68%, #090d1e 100%);
+  box-shadow: 0 0 0 6px rgba(245, 208, 122, 0.14), 0 12px 26px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: pulseRing 2.6s ease-in-out infinite;
+  transition: transform 0.12s ease;
+}
+
+.launch-btn:active {
+  transform: scale(0.9);
+}
+
+.launch-emoji {
+  font-size: 35px;
+  line-height: 1;
+}
+
+.hint-text {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0 16px;
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    box-shadow: 0 0 0 5px rgba(245, 208, 122, 0.12), 0 10px 24px rgba(0, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(245, 208, 122, 0.05), 0 12px 28px rgba(245, 208, 122, 0.25);
+  }
+}
+
+@media (min-width: 600px) {
+  .time-box {
+    min-width: 84px;
+    padding: 16px 12px;
+  }
+
+  .timer-grid {
+    gap: 10px;
+  }
+
+  .launch-btn {
+    width: 80px;
+    height: 80px;
+  }
+}

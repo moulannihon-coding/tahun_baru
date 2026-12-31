@@ -1,0 +1,192 @@
+.naga-btn {
+  top: calc(76px + env(safe-area-inset-top));
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  font-size: 23px;
+}
+.naga-btn.off {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+.sky .drift-y .lantern {
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    scale 0.7s ease-in,
+    opacity 0.7s ease-in;
+}
+.sky .drift-y .lantern.susut {
+  scale: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.baca {
+  position: fixed;
+  z-index: 25;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(300px, 86vw);
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+  text-align: center;
+  border-radius: 26px;
+  color: #fff;
+  background: linear-gradient(#3a0a3cf7, #8a1a12f7);
+  border: 2px solid #ffd36a;
+  box-shadow: 0 0 40px #ff8a1faa;
+  animation: buka 0.35s ease-out;
+}
+@keyframes buka {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+.baca b {
+  font:
+    700 30px "Dancing Script",
+    cursive;
+  color: #ffe08a;
+}
+.baca p {
+  font:
+    700 22px/1.35 "Dancing Script",
+    cursive;
+  overflow-wrap: anywhere;
+}
+.baca button {
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 700;
+  background: #ffd36a;
+  color: #2b0800;
+}
+.baca .tutup {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff6;
+}
+.celebration-panel.geser {
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: none;
+}
+/* tombol naga sejajar tombol suara */
+.naga-btn {
+  top: calc(16px + env(safe-area-inset-top));
+  right: 76px;
+  width: 50px;
+  height: 50px;
+}
+.player {
+  max-width: calc(100% - 152px);
+}
+/* lentera kecil supaya layar tidak penuh */
+.sky .drift-y .lantern {
+  width: 74px;
+  min-height: 78px;
+  padding: 9px 6px;
+  gap: 3px;
+  box-shadow:
+    0 0 10px 3px #ff8a1fcc,
+    0 0 22px 8px #ff5a1f55,
+    inset 0 -9px 16px #ffe27a;
+}
+.sky .drift-y .lantern p {
+  font-size: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sky .drift-y .lantern small {
+  font-size: 10px;
+}
+.sky .drift-y .lantern::after {
+  height: 15px;
+  bottom: -15px;
+}
+
+/* === lentera baru: gerak halus, tidak lama hilang di luar layar === */
+.sky .drift-x {
+  animation-name: geserX;
+  animation-duration: 26s !important;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+}
+.sky .drift-y {
+  animation-name: geserY;
+  animation-duration: 34s !important;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+}
+.sky .drift-x:nth-child(3n + 2) {
+  animation-duration: 30s !important;
+}
+.sky .drift-x:nth-child(3n) .drift-y {
+  animation-duration: 39s !important;
+}
+@keyframes geserX {
+  from {
+    transform: translateX(-9vw);
+  }
+  to {
+    transform: translateX(88vw);
+  }
+}
+@keyframes geserY {
+  from {
+    transform: translateY(9vh);
+  }
+  to {
+    transform: translateY(74vh);
+  }
+}
+/* bentuk lentera seperti desain awal */
+.sky .drift-y .lantern.lantern {
+  width: 82px;
+  min-height: 86px;
+  padding: 10px 7px;
+  justify-content: center;
+  transform-origin: 50% 0;
+  animation: ayun 7s ease-in-out infinite alternate;
+  border: 0;
+  border-radius: 42% 42% 24% 24%/28% 28% 18% 18%;
+  background: radial-gradient(circle at 50% 78%, #fffbe0, #ffc45e 45%, #f0603f);
+  box-shadow: 0 0 22px 5px #ff8a3d88;
+}
+.sky .drift-x:nth-child(even) .lantern.lantern {
+  animation-delay: -3.5s;
+}
+@keyframes ayun {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+.sky .drift-y .lantern.lantern::before {
+  display: none;
+}
+.sky .drift-y .lantern.lantern::after {
+  left: 32%;
+  width: 36%;
+  height: 8px;
+  bottom: -8px;
+  border-radius: 0 0 8px 8px;
+  background: #8a2a16;
+  animation: none;
+  transform: none;
+}
+.sky .drift-y .lantern.lantern :is(p, small) {
+  color: #3b1204;
+  animation: none;
+  text-shadow: 0 0 6px #fff8;
+}
+.sky .drift-y .lantern.lantern.susut {
+  scale: 0;
+  opacity: 0;
+}

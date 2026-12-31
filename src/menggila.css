@@ -1,0 +1,13 @@
+.slide-title{display:block;margin-bottom:6px;color:#ffd978;letter-spacing:.06em}
+.slide-0{animation:zoom .8s cubic-bezier(.2,1.5,.4,1)}
+.slide-1{animation:naik .9s ease-out}
+.slide-2{animation:putar .9s ease-out}
+@keyframes zoom{from{opacity:0;transform:scale(.3)}}
+@keyframes naik{from{opacity:0;transform:translateY(60px)}}
+@keyframes putar{from{opacity:0;transform:perspective(600px) rotateY(90deg)}}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:9px;background:#fff4}
+.dots i.on{width:20px;background:#ffd978}
+.game-btn{left:18px;bottom:52px;box-shadow:0 0 18px #7b2cff}
+.star{position:fixed;z-index:12;width:58px;height:58px;border:0;background:none;font-size:40px;filter:drop-shadow(0 0 10px #ffe08a);touch-action:manipulation}
+.score{position:fixed;left:14px;bottom:114px;z-index:11;font-size:12px;color:#ffe08a;pointer-events:none}
