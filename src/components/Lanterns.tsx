@@ -16,10 +16,9 @@ function myId() {
     return Math.random().toString(36).slice(2, 12);
   }
 }
-const URL_WS = process.env.NEXT_PUBLIC_WS_URL || `ws://${location.hostname}:8080`;
+const API = "/api/lentera";
 
 export function Lanterns() {
-  const ws = useRef<WebSocket | null>(null);
   const [wishes, setWishes] = useState<Wish[]>([]);
   const [turn, setTurn] = useState(0);
   const uid = useRef("");
@@ -33,50 +32,35 @@ export function Lanterns() {
   const [text, setText] = useState("");
   const [ready, setReady] = useState(false);
 
+  // ambil lentera terbaru tiap 6 detik (hanya saat halaman terlihat)
+  const muat = async () => {
+    try {
+      const res = await fetch(API, { headers: { "x-key": uid.current }, cache: "no-store" });
+      if (!res.ok) throw new Error();
+      const d = await res.json();
+      setMe(d.me);
+      setOnline(d.online);
+      setWishes(d.items);
+      setReady(true);
+    } catch {
+      setReady(false);
+    }
+  };
+
   useEffect(() => {
     uid.current = myId();
-    let stop = false;
-    let retry = 0;
-    const connect = () => {
-      const s = new WebSocket(URL_WS);
-      ws.current = s;
-      s.onopen = () => {
-        setReady(true);
-        s.send(JSON.stringify({ type: "hello", key: uid.current }));
-      };
-      s.onmessage = (e) => {
-        const d = JSON.parse(e.data);
-        if (d.type === "online") setOnline(d.count);
-        if (d.type === "me") setMe(d.uid);
-        if (d.type === "remove") {
-          setSusut((l) => [...l, d.uid]);
-          window.setTimeout(() => {
-            setWishes((l) => l.filter((w) => key(w) !== d.uid));
-            setSusut((l) => l.filter((k) => k !== d.uid));
-          }, 700);
-        }
-        if (d.type === "history") setWishes((d.items as Wish[]).reduce(merge, [] as Wish[]));
-        if (d.type === "wish") setWishes((list) => merge(list, d.item));
-      };
-      s.onclose = () => {
-        setReady(false);
-        if (!stop) retry = window.setTimeout(connect, 3000);
-      };
-    };
-    connect();
-    // Kalau pengguna lebih dari 8, lentera bergantian tampil
+    muat();
+    const poll = window.setInterval(() => !document.hidden && muat(), 6000);
     const loop = window.setInterval(() => setTurn((t) => t + 1), 15000);
-    return () => {
-      stop = true;
-      clearTimeout(retry);
-      clearInterval(loop);
-      ws.current?.close();
-    };
+    return () => { clearInterval(poll); clearInterval(loop); };
   }, []);
 
-  const submit = () => {
-    if (!text.trim() || ws.current?.readyState !== 1) return;
-    ws.current.send(JSON.stringify({ key: uid.current, name, text }));
+  const submit = async () => {
+    if (!text.trim()) return;
+    const res = await fetch(API, { method: "POST", body: JSON.stringify({ key: uid.current, name, text }) }).catch(() => null);
+    if (!res?.ok) return; // tulisan tetap ada supaya bisa dicoba lagi
+    const { item } = await res.json();
+    setWishes((l) => merge(l, item));
     setText("");
     setOpen(false);
   };
@@ -90,7 +74,12 @@ export function Lanterns() {
     const k = key(pilih);
     setPilih(null);
     if (k === me) {
-      ws.current?.send(JSON.stringify({ type: "delete", key: uid.current }));
+      setSusut((l) => [...l, k]);
+      window.setTimeout(async () => {
+        await fetch(API, { method: "DELETE", headers: { "x-key": uid.current } }).catch(() => null);
+        await muat();
+        setSusut((l) => l.filter((i) => i !== k));
+      }, 700);
     } else {
       setSusut((l) => [...l, k]);
       window.setTimeout(() => setSembunyi((l) => [...l, k]), 700);
